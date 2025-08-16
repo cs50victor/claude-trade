@@ -1,0 +1,31 @@
+{
+  "name": "claude-trade",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "concurrently": "^9.2.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+    "mcp": "ERROR=* DEBUG=* CDP_API_KEY_ID=$COINBASE_CDP_API_KEY  CDP_API_KEY_SECRET=$COINBASE_CDP_API_SECRET bun run mcp_server_http.ts",
+    "start": "concurrently \"bun run mcp\" \"sleep 5 && uv run main.py\""
+  },
+  "dependencies": {
+    "@coinbase/agentkit": "0.9.1",
+    "@coinbase/agentkit-model-context-protocol": "0.2.0",
+    "@modelcontextprotocol/sdk": "1.17.0",
+    "@types/express": "5.0.3",
+    "@uniswap/smart-order-router": "4.20.10",
+    "@uniswap/v3-sdk": "3.25.2",
+    "cheerio": "1.1.0",
+    "dotenv": "17.1.0",
+    "ethers": "5.8.0",
+    "express": "5.1.0",
+    "viem": "^2.33.1",
+    "zod": "^3.23.8"
+  }
+}

@@ -1,0 +1,4 @@
+node_modules
+trading_memory
+__pycache__
+.env
